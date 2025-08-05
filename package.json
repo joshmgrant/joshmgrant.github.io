@@ -23,6 +23,6 @@
   },
   "homepage": "/eleventy-about-me",
   "devDependencies": {
-    "gh-pages": "^3.1.0"
+    "gh-pages": "^6.3.0"
   }
 }

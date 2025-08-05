@@ -1,0 +1,9 @@
+{
+  "layout": "base",
+  "url": "https://joshgrant.online",
+  "title": "Josh Grant - Online",
+  "description": "Josh Grant, but Online!",
+  "header_picture": "./assets/images/image.jpg",
+  "favicon": "./assets/icons/favicon.jpg",
+  "header_picture_description": "A picture of me." 
+}

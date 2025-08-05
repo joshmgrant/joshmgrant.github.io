@@ -1,0 +1,88 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+<meta charset="UTF-8" name="viewport" content="width=device-width">
+  	<style type="text/css">
+	html {
+		background: #000000;
+	}
+	body {
+		font-family: Arial, Helvetica, sans-serif;
+		max-width: 700px;
+		margin: 0 auto;
+	}
+	a {color: #333;}
+	button {
+		font-family: Arial, Helvetica, sans-serif;
+		 border: none;
+		 position: relative;
+		 font-size: 30px;
+		 position: relative;
+	}
+   blockquote {
+     position: relative;
+   }
+   blockquote p {
+     font-size: 50px;
+     color: silver;
+     font-style: italic;
+     font-family: Georgia, 'Times New Roman', Times, serif;
+   }
+   blockquote::before {
+    font-size: 150px;
+    font-style: italic;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    position: absolute;
+    top: -15px;
+    color: silver;
+    left: -80px;
+   }
+   h1 {
+     color: white;
+     font-weight: lighter;
+     font-size: 40px;
+   }
+   p {
+     color: #666;
+     font-size: 16px;
+   }
+   .more {
+     text-align: center;
+   }
+  </style>
+	<title>F9 Spoilers!</title>
+	<body>
+	  <h1>Want to know what happens in Fast and Furious 9?</h1> 
+	  <br>
+	  <h1>Here's a key part of the plot:</h1>
+		<blockquote><p id="stuffhere"></p></blockquote>
+		<p class="more"><button>Click here for more spoilers!</button></p>
+		<script>
+		(function(){
+	
+		var first = ["Vin Diesel", "Dwayne \"The Rock\" Johnson", "Dom Toretto", "Jordana Brewseter", "Letty", "Michelle Rodriguez", "A Russian Mob", "Ludacris", "Justin Lin", "Gal Godot", "Tyrese", "Helen Mirren", "Charlize Theron", "The US Military", "Sung Kang", "Han", "The Yakuza", "John Cena"];
+		var second = ['totally sells out to', 'turns out to have an origin story that includes', 'is defeated by', 'defeats', 'joins forces with', 'has a lot of sponsorship from', 'must work with', 'must outrace', 'must go into space with', 'must try to smuggle dangerous good with', 'blow up a huge convoy involving', 'has a major flash black to a backstory involving'];
+		var third = ['an awkward ret-con including Paul Walker', 'Vin Diesel as himself', 'a nuclear submarine', 'two nuclear submarines', 'a very poorly thought out endorsement deal with Pepsi', 'a Different Russian Mob', 'space car thieves', 'THE ENTIRE WORLD', "an even faster Mustang", "the Rock, but an evil version of the Rock", 'Jason Statham, but like, a zombie version', 'way too many Acura RSXs', 'a surprisingly sexy Robert DeNiro', 'being all about family', 'autonomous vehicles, obviously'];
+	
+		async function randomSelection(o){ 
+			var response = await fetch("https://aimless.online/value")
+			var json = await response.json();
+			var data = json['value']
+			var s = Math.floor(data[0] * o.length)
+			return o[s];
+		}
+	
+		async function buildSpoiler(){
+			var start = await randomSelection(first);
+			var middle = await randomSelection(second);
+			var last = await randomSelection(third)
+			var out = start + ' ' + middle + ' ' + last + '.';
+			document.querySelector('#stuffhere').innerHTML = out;
+		}
+	
+		document.querySelector('button').addEventListener('click', buildSpoiler);
+		buildSpoiler();
+	
+		})();
+		</script>
+	</body>
+</html>
